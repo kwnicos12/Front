@@ -1,0 +1,736 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "command",
+              "value": "={{ $json.message.text.split(\" \")[0].toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "argument",
+              "value": "={{ $json.message.text.split(\" \").slice(1).join(\" \").trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "chatId",
+              "value": "=6132726794",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "userId",
+              "value": "={{ $json.message.from.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "514f21e4-6ccc-4d62-98a2-4339a896fef9",
+      "name": "Parse Command",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.command }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "/help"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Help"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.command }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "/status"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Status"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.command }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "rightValue": "/history"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "History"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": 0
+        }
+      },
+      "id": "17c1a4f5-b6f3-4d91-96a9-b17066775fa5",
+      "name": "Route Command",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        688,
+        1088
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0",
+          "mode": "list",
+          "cachedResultName": "n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "requestId",
+              "lookupValue": "={{ $json.argument }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "dbb6b979-e83d-4851-80f7-0f639c34edd7",
+      "name": "Search by Request ID",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        1104
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "z5YGK8nZN3iXb7lz",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.requestId }}",
+              "operator": {
+                "type": "string",
+                "operation": "isNotEmpty"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "90c024e2-7872-4967-8c70-de8928ea86b2",
+      "name": "Check Status Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1584,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0",
+          "mode": "list",
+          "cachedResultName": "n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "studentId",
+              "lookupValue": "={{ $json.argument }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cf6ec10b-e6d9-4046-885a-d513ef69dfee",
+      "name": "Search by Student ID",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        1584
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "z5YGK8nZN3iXb7lz",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $input.all().length }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "rightValue": 0
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "92a3c413-a975-4f1b-8fab-41d8fd96725d",
+      "name": "Check History Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1136,
+        1584
+      ]
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "timestamp",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "544a0e52-a21a-437e-ac9a-03fe01b958ee",
+      "name": "Sort by Date",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $itemIndex }}",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "rightValue": 0
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11170365-46da-4d32-b338-209bd63b5f00",
+      "name": "Get Most Recent",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1584,
+        1392
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "requests",
+        "options": {}
+      },
+      "id": "d8dfe03f-210c-4f2e-a74e-8e3c0dba9970",
+      "name": "Aggregate History",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        1584
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "studentId",
+              "value": "={{ $json.requests[0].studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "studentName",
+              "value": "={{ $json.requests[0].name }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "totalRequests",
+              "value": "={{ $json.requests.length }}",
+              "type": "number"
+            },
+            {
+              "id": "4",
+              "name": "historyText",
+              "value": "={{ $json.requests.map((r, i) => `${i + 1}. ${r.requestId} - ${r.status.toUpperCase()} - ${r.timestamp}`).join(\"\\n\") }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7448831a-96b0-4f0b-a56a-8b74fdeecf29",
+      "name": "Format History",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1584,
+        1584
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "b4dfda0f-19d9-4fa0-bf0f-80a6f409554e",
+      "name": "Telegram Command Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        1104
+      ],
+      "webhookId": "1b6356d1-f737-4734-8aa1-abb979049d04",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=📚 *Available Commands*\n\n/help - Show this help message\n/status <request-id> - Check the status of a specific absence request\n/history <student-id> - View all absence requests for a student ID\n\n*Examples:*\n`/status REQ-20240101-0-ABC123`\n`/history 12345`",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "5d82cb8f-a485-4213-b9b2-5789646146d4",
+      "name": "Send Help",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        816
+      ],
+      "webhookId": "fa09cd3d-9905-47db-ac8b-d7d1b75fd3d4",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=📋 *Request Status*\n\n🆔 Request ID: `{{ $json.requestId }}`\n👤 Student: {{ $json.name }}\n🔢 Student ID: {{ $json.studentId }}\n\n📊 Status: *{{ $json.status.toUpperCase() }}*\n✅ Classification: {{ $json.classification }}\n📈 Confidence: {{ $json.confidence }}%\n💬 Explanation: {{ $json.explanation }}\n📅 Date: {{ $json.timestamp }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "43157abe-410b-414f-8b85-9da25c35b610",
+      "name": "Send Status Result",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1008
+      ],
+      "webhookId": "cc714d2d-99a5-454a-9789-49b72bd5f018",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=❌ *Request Not Found*\n\nNo absence request found with ID: `{{ $(\"Parse Command\").item.json.argument }}`\n\nPlease check the request ID and try again.\nUse /help for available commands.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "8819031d-e813-41b2-a9c0-362e07893569",
+      "name": "Send Status Not Found",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1200
+      ],
+      "webhookId": "0dce9a76-d0da-477e-a444-39b49e5f9b0b",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=📋 *Most Recent Absence Request*\n\n🔢 Student ID: {{ $json.studentId }}\n👤 Student: {{ $json.name }}\n\n🆔 Request ID: `{{ $json.requestId }}`\n📊 Status: *{{ $json.status.toUpperCase() }}*\n📅 Date: {{ $json.timestamp }}\n\nUse `/history {{ $json.studentId }}` to see all requests for this student.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "1b5460b3-cbb2-4990-82af-271f43f16361",
+      "name": "Send Most Recent",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1392
+      ],
+      "webhookId": "8705ef8e-8323-42d9-b396-6f048910013b",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=📚 *Absence Request History*\n\n🔢 Student ID: {{ $json.studentId }}\n👤 Student: {{ $json.studentName }}\n📊 Total Requests: {{ $json.totalRequests }}\n\n*All Requests:*\n{{ $json.historyText }}\n\nUse `/status <request-id>` to see details of a specific request.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "2cb855e8-bb4e-492f-b312-c136ebf44358",
+      "name": "Send History",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1584
+      ],
+      "webhookId": "711f71e4-8b08-463e-bde6-cf3ef3f3fe3b",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $(\"Parse Command\").item.json.chatId }}",
+        "text": "=❌ *No History Found*\n\nNo absence requests found for Student ID: `{{ $(\"Parse Command\").item.json.argument }}`\n\nPlease check the student ID and try again.\nUse /help for available commands.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "eb7865e0-8256-44f0-887a-f3516a2926e1",
+      "name": "Send History Not Found",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1808,
+        1776
+      ],
+      "webhookId": "d43382ab-5e4b-4e58-ab6b-ff4b47842600",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Parse Command": {
+      "main": [
+        [
+          {
+            "node": "Route Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Command": {
+      "main": [
+        [
+          {
+            "node": "Send Help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search by Request ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search by Student ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search by Request ID": {
+      "main": [
+        [
+          {
+            "node": "Check Status Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Status Found": {
+      "main": [
+        [
+          {
+            "node": "Send Status Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Status Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search by Student ID": {
+      "main": [
+        [
+          {
+            "node": "Check History Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check History Found": {
+      "main": [
+        [
+          {
+            "node": "Sort by Date",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate History",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send History Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort by Date": {
+      "main": [
+        [
+          {
+            "node": "Get Most Recent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Most Recent": {
+      "main": [
+        [
+          {
+            "node": "Send Most Recent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate History": {
+      "main": [
+        [
+          {
+            "node": "Format History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format History": {
+      "main": [
+        [
+          {
+            "node": "Send History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Command Trigger": {
+      "main": [
+        [
+          {
+            "node": "Parse Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Help": {
+      "main": [
+        []
+      ]
+    },
+    "Send Status Result": {
+      "main": [
+        []
+      ]
+    },
+    "Send Status Not Found": {
+      "main": [
+        []
+      ]
+    },
+    "Send Most Recent": {
+      "main": [
+        []
+      ]
+    },
+    "Send History": {
+      "main": [
+        []
+      ]
+    },
+    "Send History Not Found": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a35d82bd6892bb9d9130ef9cdcd4231ccf0a713def032570e9141cab9dea1596"
+  }
+}

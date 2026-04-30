@@ -1,0 +1,58 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captura de Leads</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h2 class="title">Solicitud de ausencia</h2>
+    <p class="sub">Completa los datos y adjunta tu justificante.</p>
+    <span class="badge">Webhook: POST /absence-request</span>
+
+    <form id="absenceForm">
+      <div class="fg">
+        <label for="name">Nombre completo <span class="req">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Ej. Cristian Díaz" />
+      </div>
+
+      <div class="fg">
+        <label for="studentId">ID de estudiante <span class="req">*</span></label>
+        <input type="text" id="studentId" name="studentId" placeholder="Ej. STU-2024-001" />
+        <p class="note">Campo requerido por el workflow (studentId)</p>
+      </div>
+
+      <div class="fg">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="estudiante@correo.com" />
+      </div>
+
+      <div class="fg">
+        <label for="reason">Motivo de la ausencia <span class="req">*</span></label>
+        <textarea id="reason" name="reason" placeholder="Describe brevemente el motivo de tu ausencia..."></textarea>
+        <p class="note">El agente de IA usará este campo para validar el documento</p>
+      </div>
+
+      <div class="fg">
+        <label for="chatId">Chat ID de Telegram <span class="req">*</span></label>
+        <input type="text" id="chatId" name="chatId" placeholder="Ej. 123456789" />
+        <p class="note">Necesario para enviarte la notificación del resultado</p>
+      </div>
+
+      <div class="fg">
+        <label for="fileUrl">URL del documento justificante <span class="req">*</span></label>
+        <input type="url" id="fileUrl" name="fileUrl" placeholder="https://drive.google.com/... o enlace directo al PDF/imagen" />
+        <p class="note">El workflow descarga y analiza PDF o imagen (OCR). Debe ser un enlace público.</p>
+      </div>
+
+      <button id="btnSubmit" type="submit">Enviar solicitud</button>
+      <div id="msg" class="msg"></div>
+    </form>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

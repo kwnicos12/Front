@@ -1,0 +1,1142 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0",
+          "mode": "list",
+          "cachedResultName": "n8n",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1x1AARjcizpmGZZJklcPYrXHIKZpPXnhBqqd5eGFF4b0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "requestId": "={{ $json.requestId }}",
+            "timestamp": "={{ $json.timestamp }}",
+            "name": "={{ $json.name }}",
+            "studentId": "={{ $json.studentId }}",
+            "email": "={{ $json.email }}",
+            "reason": "={{ $json.reason }}",
+            "classification": "={{ $json.classification }}",
+            "confidence": "={{ $json.confidence }}",
+            "explanation": "={{ $json.explanation }}",
+            "chatId": "={{ $json.chatId }}",
+            "status": "={{ $json.status }}",
+            "extractedText": "={{ $json.extractedText }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "requestId",
+              "displayName": "requestId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "studentId",
+              "displayName": "studentId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reason",
+              "displayName": "reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "classification",
+              "displayName": "classification",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "confidence",
+              "displayName": "confidence",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "explanation",
+              "displayName": "explanation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "extractedText",
+              "displayName": "extractedText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "chatId",
+              "displayName": "chatId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1e14c8b9-8c04-4237-8540-ca40f017e9a6",
+      "name": "Store in Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        400
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "z5YGK8nZN3iXb7lz",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "rejected",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "requestId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.requestId }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "name",
+              "value": "={{ $(\"Combine with Request Data\").item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "studentId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "email",
+              "value": "={{ $(\"Combine with Request Data\").item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "reason",
+              "value": "={{ $(\"Combine with Request Data\").item.json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "extractedText",
+              "value": "={{ $(\"Combine with Request Data\").item.json.extractedText }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "classification",
+              "value": "={{ $json.output.classification }}",
+              "type": "string"
+            },
+            {
+              "id": "9",
+              "name": "confidence",
+              "value": "={{ $json.output.confidence }}",
+              "type": "number"
+            },
+            {
+              "id": "10",
+              "name": "explanation",
+              "value": "={{ $json.output.explanation }}",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "timestamp",
+              "value": "={{ $(\"Combine with Request Data\").item.json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "chatId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.chatId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "13307c13-6d00-4f27-bccb-2c43862d6998",
+      "name": "Low Confidence Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "under_review",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "requestId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.requestId }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "name",
+              "value": "={{ $(\"Combine with Request Data\").item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "studentId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "email",
+              "value": "={{ $(\"Combine with Request Data\").item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "reason",
+              "value": "={{ $(\"Combine with Request Data\").item.json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "extractedText",
+              "value": "={{ $(\"Combine with Request Data\").item.json.extractedText }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "classification",
+              "value": "={{ $json.output.classification }}",
+              "type": "string"
+            },
+            {
+              "id": "9",
+              "name": "confidence",
+              "value": "={{ $json.output.confidence }}",
+              "type": "number"
+            },
+            {
+              "id": "10",
+              "name": "explanation",
+              "value": "={{ $json.output.explanation }}",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "timestamp",
+              "value": "={{ $(\"Combine with Request Data\").item.json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "chatId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.chatId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b6d88e03-ce09-44cd-9bb6-eed203d34c25",
+      "name": "Mark Under Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "f2e0b985-2275-4643-ab71-bf7e42ad5f4c",
+      "name": "Merge Decisions",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2832,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "={{ $json.output.classification === \"valid\" ? \"approved\" : \"rejected\" }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "requestId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.requestId }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "name",
+              "value": "={{ $(\"Combine with Request Data\").item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "studentId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "email",
+              "value": "={{ $(\"Combine with Request Data\").item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "reason",
+              "value": "={{ $(\"Combine with Request Data\").item.json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "extractedText",
+              "value": "={{ $(\"Combine with Request Data\").item.json.extractedText }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "classification",
+              "value": "={{ $json.output.classification }}",
+              "type": "string"
+            },
+            {
+              "id": "9",
+              "name": "confidence",
+              "value": "={{ $json.output.confidence }}",
+              "type": "number"
+            },
+            {
+              "id": "10",
+              "name": "explanation",
+              "value": "={{ $json.output.explanation }}",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "timestamp",
+              "value": "={{ $(\"Combine with Request Data\").item.json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "12",
+              "name": "chatId",
+              "value": "={{ $(\"Combine with Request Data\").item.json.chatId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d79ad8a9-0dc2-424a-b20c-d5c393ef8ef8",
+      "name": "Auto Decision",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2608,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.confidence }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 80
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "High Confidence (≥80)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.confidence }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "rightValue": 50
+                  },
+                  {
+                    "id": "2",
+                    "leftValue": "={{ $json.output.confidence }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    },
+                    "rightValue": 80
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Medium Confidence (50-79)"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1",
+                    "leftValue": "={{ $json.output.confidence }}",
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    },
+                    "rightValue": 50
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Low Confidence (<50)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "43a74834-55fb-406f-be1c-89462ed5c1d6",
+      "name": "Route by Confidence",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2384,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{ \"classification\": \"valid\", \"confidence\": 95, \"explanation\": \"The document is a valid medical certificate with proper credentials and details.\" }"
+      },
+      "id": "7e5b2ad7-8c4d-48f3-8af2-7585707f3b52",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2176,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "a894513d-0441-4196-92fe-8bb57e6eb0a0",
+      "name": "OpenAI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2048,
+        624
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "iRthqzwCEBpBUHBX",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the following absence justification and classify it as \"valid\", \"invalid\", or \"doubtful\".\n\nStudent: {{ $json.name }}\nStudent ID: {{ $json.studentId }}\nReason stated: {{ $json.reason }}\nExtracted document text: {{ $json.extractedText }}\n\nProvide:\n1. classification: \"valid\", \"invalid\", or \"doubtful\"\n2. confidence: score from 0-100\n3. explanation: brief explanation of your decision\n\nValid criteria: Official document, proper credentials, matches stated reason, recent date\nInvalid criteria: Fake document, no credentials, contradicts reason, expired\nDoubtful criteria: Missing information, unclear credentials, partial match",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert document analyst specializing in validating medical and official documents for educational institutions. Analyze documents carefully and provide accurate classifications."
+        }
+      },
+      "id": "12e38b8d-79f1-4a79-95cd-2c08da943dba",
+      "name": "Analyze Justification",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2032,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "requestId",
+              "value": "={{ $(\"Generate Request ID\").item.json.requestId }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "name",
+              "value": "={{ $(\"Generate Request ID\").item.json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "studentId",
+              "value": "={{ $(\"Generate Request ID\").item.json.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "email",
+              "value": "={{ $(\"Generate Request ID\").item.json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "reason",
+              "value": "={{ $(\"Generate Request ID\").item.json.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "extractedText",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "timestamp",
+              "value": "={{ $(\"Generate Request ID\").item.json.timestamp }}",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "chatId",
+              "value": "={{ $(\"Generate Request ID\").item.json.chatId }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "276cf87a-580b-4876-a5f6-cf979edb66c6",
+      "name": "Combine with Request Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1808,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "text",
+              "value": "={{ $json.ParsedResults[0].ParsedText }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1da41873-cf15-4953-989c-d16b5b766df8",
+      "name": "Normalize OCR Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1360,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "<__PLACEHOLDER_VALUE__OCR API URL (e.g., https://api.ocr.space/parse/image)__>",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "base64Image",
+              "value": "={{ $binary.data }}"
+            },
+            {
+              "name": "language",
+              "value": "eng"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d6bdab2f-d1a6-4bb4-b6ec-f685c75f06df",
+      "name": "OCR Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1136,
+        496
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "={{ $binary.data }}",
+        "options": {
+          "joinPages": true
+        }
+      },
+      "id": "70257eca-5569-4e4b-9802-0ac669e3e1b9",
+      "name": "Extract PDF Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        1360,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $binary.data.mimeType }}",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "rightValue": "pdf"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "ce513f8c-efe3-44db-ae0d-73fa66ebab33",
+      "name": "Check File Type",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        912,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "requestId",
+              "value": "=REQ-{{ $now.toFormat(\"yyyyMMdd\") }}-{{ $runIndex }}-{{ Math.random().toString(36).substring(2, 8).toUpperCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "timestamp",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "name",
+              "value": "={{ $json.body.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "4",
+              "name": "studentId",
+              "value": "={{ $json.body.body.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "5",
+              "name": "email",
+              "value": "={{ $json.body.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "reason",
+              "value": "={{ $json.body.body.reason }}",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "chatId",
+              "value": "={{ $json.body.body.chatId }}",
+              "type": "string"
+            },
+            {
+              "id": "cda5aa9a-fab7-42ec-b004-2e80d363942a",
+              "name": "ID_url",
+              "value": "={{ $json.body.body.fileUrl.match(/\\/d\\/(.*?)(\\/|$)/)[1] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d0354195-242d-4e73-93e8-d97638c8c35e",
+      "name": "Generate Request ID",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        464,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "absence-request",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "dc5fb33c-024b-424c-a7ff-734287d1f8af",
+      "name": "Receive Absence Request",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        240,
+        400
+      ],
+      "webhookId": "c04614b5-5f46-42a8-8690-ea3170b51f76"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.ID_url }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        688,
+        400
+      ],
+      "id": "2f7586d9-58cd-472b-8fa9-e9097895c82e",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "lCiEhrWl2tkrJZQa",
+          "name": "Google Drive OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1584,
+        400
+      ],
+      "id": "c2db9d83-9836-4568-8d57-a9602b22ed6c",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chatId }}",
+        "text": "=🎓 *Absence Request Update*\n\n📋 Request ID: `{{ $json.requestId }}`\n👤 Student: {{ $json.name }}\n🆔 Student ID: {{ $json.studentId }}\n\n📊 Status: *{{ $json.status.toUpperCase() }}*\n✅ Classification: {{ $json.classification }}\n📈 Confidence: {{ $json.confidence }}%\n💬 Explanation: {{ $json.explanation }}\n\n{{ $json.status === \"under_review\" ? \"⏳ Your request is under manual review. An administrator will contact you soon.\" : \"\" }}{{ $json.status === \"approved\" ? \"✅ Your absence has been approved.\" : \"\" }}{{ $json.status === \"rejected\" ? \"❌ Your request has been rejected. Please contact administration for more information.\" : \"\" }}\n\nUse /status {{ $json.requestId }} to check your request status anytime.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "83a994cf-6b0a-4d5a-af90-ec174ef6bb8e",
+      "name": "Send Telegram Notification",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3280,
+        400
+      ],
+      "webhookId": "afcfb4d4-0982-49e4-be2b-04edc67c74be",
+      "credentials": {
+        "telegramApi": {
+          "id": "39J6qVb5hzXSqSW1",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Store in Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send Telegram Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Low Confidence Decision": {
+      "main": [
+        [
+          {
+            "node": "Merge Decisions",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Mark Under Review": {
+      "main": [
+        [
+          {
+            "node": "Merge Decisions",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Decisions": {
+      "main": [
+        [
+          {
+            "node": "Store in Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto Decision": {
+      "main": [
+        [
+          {
+            "node": "Merge Decisions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Confidence": {
+      "main": [
+        [
+          {
+            "node": "Auto Decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Under Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Low Confidence Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Analyze Justification",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze Justification",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Justification": {
+      "main": [
+        [
+          {
+            "node": "Route by Confidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine with Request Data": {
+      "main": [
+        [
+          {
+            "node": "Analyze Justification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize OCR Output": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OCR Image": {
+      "main": [
+        [
+          {
+            "node": "Normalize OCR Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Text": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check File Type": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OCR Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Request ID": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive Absence Request": {
+      "main": [
+        [
+          {
+            "node": "Generate Request ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Check File Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Combine with Request Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a35d82bd6892bb9d9130ef9cdcd4231ccf0a713def032570e9141cab9dea1596"
+  }
+}
