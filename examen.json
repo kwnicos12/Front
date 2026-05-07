@@ -1,0 +1,271 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Student Registration Form",
+        "formDescription": "Please fill in all required fields",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Email Address",
+              "fieldType": "email",
+              "fieldName": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Student ID",
+              "fieldName": "studentId",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Upload Document (PDF, JPG, or PNG)",
+              "fieldType": "file",
+              "fieldName": "document",
+              "multipleFiles": false,
+              "acceptFileTypes": ".pdf,.jpg,.jpeg,.png",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "cc77ebdb-73d1-4dfe-b961-02e996e11dba",
+      "name": "Student Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        240,
+        232
+      ],
+      "webhookId": "54c705d4-1688-4c52-959b-88cb31697cde"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "leftValue": "={{ $json.studentId }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "09db4488-48b3-48ca-948c-5b72ff45bda3",
+      "name": "Validate Email & ID",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        464,
+        232
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "or",
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.document[0].mimeType }}",
+              "rightValue": "application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.document[0].mimeType }}",
+              "rightValue": "image/jpeg",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "leftValue": "={{ $json.document[0].mimeType }}",
+              "rightValue": "image/png",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5ab69424-6ad9-4b51-b4ee-9c2fb38d4bc5",
+      "name": "Validate File Type",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        688,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "email",
+              "value": "={{ $json.email.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "studentId",
+              "value": "={{ $json.studentId }}",
+              "type": "string"
+            },
+            {
+              "id": "3",
+              "name": "document",
+              "value": "={{ $json.document }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "98c69f23-2581-4a99-9235-c0fe86c00eb9",
+      "name": "Normalize Email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        912,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        }
+      },
+      "id": "32d0f31c-9577-4de6-ba04-77f9b253b854",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1136,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "<__PLACEHOLDER_VALUE__Enter Telegram Chat ID or @username__>",
+        "text": "❌ Error en los datos. Revisa tu correo, ID o el formato del archivo.",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "a0a37c3e-a066-4790-982d-a25ddcff1517",
+      "name": "Send Error Message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        328
+      ],
+      "webhookId": "d711e5a4-9ff6-4bc3-89d0-467456bbe3df"
+    }
+  ],
+  "connections": {
+    "Student Form": {
+      "main": [
+        [
+          {
+            "node": "Validate Email & ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Email & ID": {
+      "main": [
+        [
+          {
+            "node": "Validate File Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate File Type": {
+      "main": [
+        [
+          {
+            "node": "Normalize Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Email": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "7103c9b475219479df69211242637cae956b8890ed979d7189169178fa0dc3a0"
+  }
+}

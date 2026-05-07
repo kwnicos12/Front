@@ -42,3 +42,9 @@ graph TD;
 ## Captura de Pantalla del Flujo
 
 ![Flujo del Sistema](screenshot.png)
+
+
+## Automatizacion de mensajes
+Este flujo automatiza el proceso de registro de estudiantes utilizando un formulario en n8n, validaciones de datos, verificación de archivos, normalización de información y almacenamiento en Google Sheets. También envía notificaciones de error por Telegram cuando los datos no son válidos.
+
+![flujo de automatizacion](imab.png)
